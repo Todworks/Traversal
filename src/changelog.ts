@@ -1,0 +1,20 @@
+export const VERSION = '1.9'
+export const LOG: { v: string, date: string, title: string, major?: boolean, notes: string[] }[] = [
+  { v:'1.9', date:'26 Dec 2026', title:'Beyond: Alive', major:true, notes:['Slow-motion stomps and coin showers','Every movement card moves its own way, with a real die for Leap','Living floor tiles and sculpted pawns','Ghosts haunt the 3D board'] },
+  { v:'1.8', date:'26 Dec 2026', title:'Beyond: Cataclysm', major:true, notes:['All ten power cards performed in 3D','The world unravels as tension rises','A new full-screen interface for Beyond'] },
+  { v:'1.7', date:'26 Dec 2026', title:'Beyond', major:true, notes:['Traversal: Beyond, the same rules on a fully 3D board','Real lighting, shadows, glow, falling tiles and sculpted pawns'] },
+  { v:'1.6.3', date:'26 Dec 2026', title:'Turn Banner Fix', notes:['Removed the black bar covering your hand'] },
+  { v:'1.6.2', date:'26 Dec 2026', title:'Highlight Reel', notes:['Your three biggest moments, re-staged with slow motion and snapshots'] },
+  { v:'1.6.1', date:'26 Dec 2026', title:'Rising Stakes', notes:['Tension builds as the match goes on','A far grander Final Destiny','Readable dev buttons in dark mode'] },
+  { v:'1.6', date:'26 Dec 2026', title:'The Wardrobe Update', major:true, notes:['Eight pawn models, eight colours and movement trails','Board, table and card styles','Dev mode for testing any card or effect','This update log'] },
+  { v:'1.5.3', date:'26 Dec 2026', title:'Big Personality', notes:['Unique scenes and sounds for all 10 power cards','Removed the turning board','Fixed games being wiped on refresh'] },
+  { v:'1.5.2', date:'25 Dec 2026', title:'Back to the Table', notes:['Retired the neon arcade and 3D experiments','The cozy tabletop returns'] },
+  { v:'1.5.1', date:'25 Dec 2026', title:'Holiday Polish', notes:['Unique art for special cards and Supercards','Drag, long-press and phone layout fixes'] },
+  { v:'1.5', date:'25 Dec 2026', title:'Supercards', major:true, notes:['Six Supercards and the Super meter','Board grows to 15×15','Revenge bonuses and ghost revival'] },
+  { v:'1.4', date:'24 Dec 2026', title:'Chaos Rising', major:true, notes:['Combo streaks, sudden death and mystery crates','Ghost traps and the jackpot wheel'] },
+  { v:'1.3', date:'24 Dec 2026', title:'Deck Overhaul', major:true, notes:['Ten new cards and four rarity tiers','The backpack is gone','Fairer three-player Wild maps'] },
+  { v:'1.2', date:'24 Dec 2026', title:'New Horizons', major:true, notes:['Frozen Lake, Ember Forge and Wild maps','Victory podium and special card reveals'] },
+  { v:'1.1', date:'23 Dec 2026', title:'Rebuilt from the Ground Up', major:true, notes:['Rewritten in Svelte and TypeScript','Real cards, dice, sounds and animated pawns'] },
+  { v:'1.0.1', date:'23 Dec 2026', title:'First Fixes', notes:['Special cards are now dealt at random','Final Destiny no longer hides until round 6'] },
+  { v:'1.0', date:'23 Dec 2026', title:'Traversal Goes Digital', major:true, notes:['The handmade board game arrives on screen for 2–4 players'] },
+]
