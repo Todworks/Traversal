@@ -1,5 +1,6 @@
-export const VERSION = '1.9'
+export const VERSION = '2.0 beta'
 export const LOG: { v: string, date: string, title: string, major?: boolean, notes: string[] }[] = [
+  { v:'2.0 beta', date:'26 Dec 2026', title:'Multiplayer Lobby', major:true, notes:['Host a table and join it from phones with a QR code','Pass-and-play is unchanged'] },
   { v:'1.9', date:'26 Dec 2026', title:'Beyond: Alive', major:true, notes:['Slow-motion stomps and coin showers','Every movement card moves its own way, with a real die for Leap','Living floor tiles and sculpted pawns','Ghosts haunt the 3D board'] },
   { v:'1.8', date:'26 Dec 2026', title:'Beyond: Cataclysm', major:true, notes:['All ten power cards performed in 3D','The world unravels as tension rises','A new full-screen interface for Beyond'] },
   { v:'1.7', date:'26 Dec 2026', title:'Beyond', major:true, notes:['Traversal: Beyond, the same rules on a fully 3D board','Real lighting, shadows, glow, falling tiles and sculpted pawns'] },

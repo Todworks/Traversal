@@ -64,7 +64,7 @@
   function show(card: string) {
     if (me) view?.perform(card, me.pos)
     clearTimeout(cineTimer); cine = card; if (!mute) cast(card)
-    cineTimer = setTimeout(() => cine = null, card=='doom' ? 6000 : 3200)
+    cineTimer = window.setTimeout(() => cine = null, card=='doom' ? 6000 : 3200)
   }
   function walk(p: number, to: number) {
     const now = Date.now(), at = Math.max(busy[p] ?? now, now+(die?900:0))
@@ -273,7 +273,7 @@
     <div class="maps">{#each Object.entries(MAPS) as [id,name]}<button class={['mapcard', id, {on:map==id}]} aria-pressed={map==id} onclick={() => map = id as MapId}><i></i>{name}</button>{/each}</div>
     <label><input type="checkbox" bind:checked={destiny}> Final Destiny in play</label>
     <button class="b go-btn" onclick={start}>Deal the cards</button><p role="alert">{error}</p>
-    <div><button class="b" onclick={() => rules = true}>Rules</button><button class="b" onclick={() => wardrobe = true}>Wardrobe</button><button class="b" onclick={() => notes = true}>Update log</button></div>
+    <div><button class="b" onclick={() => rules = true}>Rules</button><button class="b" onclick={() => wardrobe = true}>Wardrobe</button><button class="b" onclick={() => notes = true}>Update log</button><a class="b" href="#host">Multiplayer (preview)</a></div>
     <label><input type="checkbox" bind:checked={devOn}> Dev mode (for testing)</label>
     {#if alert3d}<p role="alert">This device couldn’t start 3D graphics, so you’re on the classic board.</p>{/if}
     <button class={['portal', {inside:beyond}]} onclick={() => { beyond = !beyond; alert3d = false; document.querySelector('.setup')?.scrollTo({top:0,behavior:'smooth'}) }}>

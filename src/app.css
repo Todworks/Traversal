@@ -320,3 +320,4 @@ body[data-heat="3"] .table:not([class*=w-]) .board:not(.shake,.alarm,.slow){anim
 .portal i{position:absolute;inset:-100%;background:repeating-conic-gradient(#ffd35c22 0 6deg,#0000 6deg 18deg);animation:spin 24s linear infinite}
 .portal:hover{scale:1.03}.portal:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 40%,#fff5 50%,#0000 60%) 200% 0/250% 100%;animation:foil 3s linear infinite}
 .portal.inside{background:#2f5b4c;box-shadow:0 8px 0 #5a3418}
+a.b{display:inline-block;text-decoration:none;color:var(--ink);font-weight:700}

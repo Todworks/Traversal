@@ -1,1 +1,29 @@
-{"name":"traversal","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","check":"svelte-check","test":"node --experimental-strip-types sim.ts"},"devDependencies":{"@sveltejs/vite-plugin-svelte":"^7.4.0","@types/three":"^0.170.0","svelte":"^5.63.0","svelte-check":"^4.8.2","typescript":"^5.9.3","vite":"^8.4.6","vite-plugin-singlefile":"^2.3.4"},"dependencies":{"three":"^0.170.0"}}
+{
+  "name": "traversal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check",
+    "test": "node --experimental-strip-types sim.ts && node --experimental-strip-types sim-mp.ts"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/three": "^0.170.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "dependencies": {
+    "peerjs": "^1.5.5",
+    "qrcode": "^1.5.4",
+    "three": "^0.170.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
