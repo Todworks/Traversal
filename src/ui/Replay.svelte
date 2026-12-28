@@ -1,9 +1,9 @@
 <script lang="ts">
   import Art, { ART } from './Art.svelte'
   import Piece from './Piece.svelte'
-  import { cast, burst, confetti } from './fx.ts'
-  import type { Moment } from './engine'
-  import type { Model } from './cosmetics.ts'
+  import { cast, burst, confetti } from '../game/fx.ts'
+  import type { Moment } from '../core/engine.ts'
+  import type { Model } from '../game/cosmetics.ts'
   let { moments, cast_list, mute, onclose }: { moments: Moment[], cast_list: { name: string, model: Model, color: string }[], mute: boolean, onclose: () => void } = $props()
   // Countdown order: the best moment is saved for last.
   const reel = $derived([...moments].sort((a,b) => a.worth-b.worth))

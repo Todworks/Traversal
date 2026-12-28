@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Art, { ART } from '../Art.svelte'
-  import Icon from '../Icon.svelte'
-  import Piece from '../Piece.svelte'
-  import { hold, drag } from '../actions.ts'
-  import type { Model } from '../cosmetics.ts'
+  import Art, { ART } from '../ui/Art.svelte'
+  import Icon from '../ui/Icon.svelte'
+  import Piece from '../ui/Piece.svelte'
+  import { hold, drag } from '../game/actions.ts'
+  import type { Model } from '../game/cosmetics.ts'
   export type HudCard = { key: string, id: string, name: string, desc: string, why: string, tier: string, picked: boolean, choose: () => void }
   type Plate = { id: number, name: string, color: string, model: Model, score: number, cards: number, meter: number, alive: boolean, up: boolean }
   let { plates, round, heat, turns, cards, selected, play, prompt, stuck, giveUp, drop, inspect, menu, cine, mute, sound, zoom, zoomer, log, rules }:

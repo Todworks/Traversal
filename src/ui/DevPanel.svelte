@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CARDS, type createEngine } from './engine'
+  import { CARDS, type createEngine } from '../core/engine.ts'
   let { e, ready, preview, skip = $bindable() }: { e: ReturnType<typeof createEngine>, ready: boolean, preview: (what: string) => void, skip: boolean } = $props()
   let open = $state(false)
   const KEYS = Object.keys(CARDS) as (keyof typeof CARDS)[]

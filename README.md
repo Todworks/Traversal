@@ -12,12 +12,20 @@ Needs Node 22.
     npm test         # random-game simulations
 
 ## Deploy
-Push to the Git repository connected to Vercel. `vercel.json` sets the build command and output folder.
+Push to the Git repository connected to Vercel. Vercel detects Vite and needs no config file.
 
-## Layout
-- `src/engine.ts`, `src/maps.ts` — the rules (no screen code)
-- `src/App.svelte` — pass-and-play
-- `src/beyond/` — the 3D version
-- `src/mp/` — multiplayer lobby: table (`#host`) and phones (`#join=CODE`)
+## Architecture
+Dependencies point downward only: modes → ui/beyond → game → core.
 
-Multiplayer matches can't be started yet; the phone controller is the next stage.
+| Folder | What lives there |
+|---|---|
+| `src/core` | Rules, maps and `match.ts` (every move as a validated message). No screen code. |
+| `src/game` | Shared logic: the play controller, effects director, card choices, preferences. |
+| `src/ui` | Screens and components: one `GameScreen` for every full board. |
+| `src/beyond` | 3D renderer and interface. |
+| `src/modes` | Thin entry points: `Local`, `Host` (table, `#host`), `Join` (phone, `#join=CODE`). |
+| `src/mp` | Networking and phone controller. |
+
+A rule change goes in `core`. A new card also needs an icon or artwork in `ui`, and every mode then gets it.
+
+Not yet built: restoring a multiplayer match after the table refreshes, and skipping an absent player.

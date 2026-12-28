@@ -1,6 +1,6 @@
 /** Sculpted miniatures, built from primitives. Feet at y = 0, facing +z. */
 import * as THREE from 'three'
-import type { Model } from '../cosmetics.ts'
+import type { Model } from '../game/cosmetics.ts'
 export function makeFigure(model: Model, color: string) {
   const g = new THREE.Group()
   const paint = new THREE.MeshPhysicalMaterial({ color, roughness:.25, clearcoat:1, metalness:.15 })

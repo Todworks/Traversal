@@ -1,5 +1,7 @@
-export const VERSION = '2.0 beta'
+export const VERSION = '2.0 beta 3'
 export const LOG: { v: string, date: string, title: string, major?: boolean, notes: string[] }[] = [
+  { v:'2.0 beta 3', date:'27 Dec 2026', title:'One Engine, One Table', major:true, notes:['The multiplayer table now has the full game’s effects, including Beyond','Rebuilt inner architecture shared by every mode'] },
+  { v:'2.0 beta 2', date:'27 Dec 2026', title:'Phones as Hands', major:true, notes:['Start multiplayer matches and play them from your phone'] },
   { v:'2.0 beta', date:'26 Dec 2026', title:'Multiplayer Lobby', major:true, notes:['Host a table and join it from phones with a QR code','Pass-and-play is unchanged'] },
   { v:'1.9', date:'26 Dec 2026', title:'Beyond: Alive', major:true, notes:['Slow-motion stomps and coin showers','Every movement card moves its own way, with a real die for Leap','Living floor tiles and sculpted pawns','Ghosts haunt the 3D board'] },
   { v:'1.8', date:'26 Dec 2026', title:'Beyond: Cataclysm', major:true, notes:['All ten power cards performed in 3D','The world unravels as tension rises','A new full-screen interface for Beyond'] },

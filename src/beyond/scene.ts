@@ -8,11 +8,11 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { perform, type Act, type CamFx } from './spectacle.ts'
 import { makeTension } from './tension.ts'
-import type { Model } from '../cosmetics.ts'
+import type { Model } from '../game/cosmetics.ts'
 import { makeFigure } from './figures.ts'
 import { coins, die, crumble, portal, type Fleeting } from './moments.ts'
-import { N } from '../maps.ts'
-import type { Tile } from '../engine.ts'
+import { N } from '../core/maps.ts'
+import type { Tile } from '../core/engine.ts'
 
 export type Snapshot = { tiles: Tile[], pawns: { id: number, pos: number, alive: boolean, color: string, model: Model, titan: boolean }[],
   current: number, targets: number[], aim: number|null, crates: number[], traps: number[], map: string, heat: number, zoom: boolean, attract: boolean, via: string, spirits: { id: number, pos: number, color: string }[] }

@@ -1,7 +1,7 @@
-import { unfairness } from './src/maps.ts'
-import { makeBoard, connected, MAPS, type MapId } from './src/maps.ts'
+import { unfairness } from './src/core/maps.ts'
+import { makeBoard, connected, MAPS, type MapId } from './src/core/maps.ts'
 for (const id of Object.keys(MAPS) as MapId[]) for (let i=0;i<50;i++) if (!connected(makeBoard(id), id!='random')) throw new Error('unreachable tiles: '+id)
-import { createEngine, newState } from './src/engine.ts'
+import { createEngine, newState } from './src/core/engine.ts'
 let done = 0
 for (let n=0;n<600;n++) {
   const g = newState(), e = createEngine(g); e.start(['a','b','c','d'].slice(0,2+n%3), true, (['classic','frost','ember','random'] as const)[n%4])
