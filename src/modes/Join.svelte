@@ -43,7 +43,7 @@
   {#if problem}<p class="note" role="alert">{problem}</p>{/if}
   {#if you>=0 && lobby}
     <div class="mp-seat" style:--c={me.color}><Piece big model={me.model} color={me.color} /><b>{me.name}</b><small>You’re seated. Watch the big screen.</small></div>
-    <p>{lobby.seats.length}/4 at the table · {MAPS[lobby.map as MapId] ?? ''} · {lobby.beyond ? 'Beyond' : 'Classic'}</p>
+    <p>{lobby.seats.length}/4 at the table · {MAPS[lobby.map as MapId] ?? ''}</p>
     <ul>{#each lobby.seats as s}<li>{s.name}{s.online ? '' : ' (away)'}</li>{/each}</ul>
     <button class="b" onclick={stand}>Change my look or leave</button>
   {:else}

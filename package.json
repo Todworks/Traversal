@@ -11,7 +11,6 @@
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@types/qrcode": "^1.5.6",
-    "@types/three": "^0.170.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "typescript": "^5.9.3",
@@ -20,8 +19,7 @@
   },
   "dependencies": {
     "peerjs": "^1.5.5",
-    "qrcode": "^1.5.4",
-    "three": "^0.170.0"
+    "qrcode": "^1.5.4"
   },
   "engines": {
     "node": "22.x"

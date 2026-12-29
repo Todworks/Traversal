@@ -6,7 +6,7 @@
   import { prefs } from '../game/prefs.svelte.ts'
   import { read, write, KEY } from '../game/store.ts'
   import type { Play } from '../game/play.svelte.ts'
-  let { p, no3d }: { p: Play, no3d: boolean } = $props()
+  let { p }: { p: Play } = $props()
   let names = $state<string[]>(read(KEY+'n') ?? ['Ruby','Bo','',''])
   let map = $state<MapId>('classic'), error = $state('')
   const count = $derived(Math.max(2,names.filter(s => s.trim()).length))
@@ -20,7 +20,7 @@
     else { write(KEY+'n',names); p.start(n, p.ui.destiny, map) }
   }
 </script>
-<div class="curtain setup"><h1 class="logo">Traversal</h1>{#if prefs.beyond}<div class="beyond-mark">BEYOND</div>{/if}<p>Pull up a chair</p>
+<div class="curtain setup"><h1 class="logo">Traversal</h1><p>Pull up a chair</p>
   <div class="seats">{#each names as _, i}{@const n = names[i].trim() ? names.slice(0,i).filter(s => s.trim()).length : i}
     <div class={['seat', {empty:!names[i].trim()}]} style:--c={seats[n].color}>
       <button class="model" aria-label="Change pawn model" onclick={() => cycle(n)}><Piece big model={seats[n].model} color={seats[n].color} /><small>{seats[n].model} ↻</small></button>
@@ -34,5 +34,4 @@
   <button class="b go-btn" onclick={start}>Deal the cards</button><p role="alert">{error}</p>
   <div><a class="b" href="#home">Main menu</a><button class="b" onclick={() => p.ui.panel = 'rules'}>How to play</button><button class="b" onclick={() => p.ui.panel = 'wardrobe'}>Wardrobe</button></div>
   <label><input type="checkbox" bind:checked={prefs.dev}> Dev mode (for testing)</label>
-  {#if no3d}<p role="alert">This device couldn’t start 3D graphics, so you’re on the classic board.</p>{/if}
 </div>

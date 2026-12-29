@@ -311,13 +311,4 @@ body[data-heat="3"] .table:not([class*=w-]) .board:not(.shake,.alarm,.slow){anim
 .album{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
 @media(prefers-reduced-motion:reduce){.reel *{animation:none!important}}
 
-/* Traversal: Beyond */
-.stage3d{display:block;width:min(100%,1000px);height:clamp(320px,calc(100dvh - 345px),760px);border:6px solid #8a5530;border-radius:12px;box-shadow:0 0 0 2px #3a1f0c,0 18px 40px #000b;touch-action:none}
-.table.beyond .legend{font-size:.7rem}
-.beyond-mark{font:400 clamp(1.6rem,8vw,3rem) 'Alfa Slab One';letter-spacing:.35em;color:#fff1cf;margin-top:-10px;text-shadow:0 0 18px #ff9a3c,0 4px 0 #5a2000}
-.portal{position:relative;overflow:hidden;flex:none;width:min(100%,560px);padding:16px;margin-top:8px;display:flex;flex-direction:column;align-items:center;color:#fff1cf;border:5px solid #c9a45c;border-radius:14px;background:radial-gradient(circle at 50% 120%,#ff9a3c,#8a2f16 40%,#2a0f08 75%);box-shadow:0 0 26px #ff8a2a99,0 8px 0 #5a3418}
-.portal strong{font:400 clamp(1.5rem,7vw,2.6rem) 'Alfa Slab One';text-shadow:0 4px 0 #3a1200,0 0 20px #ffb347;z-index:1}.portal small{z-index:1;letter-spacing:.08em}
-.portal i{position:absolute;inset:-100%;background:repeating-conic-gradient(#ffd35c22 0 6deg,#0000 6deg 18deg);animation:spin 24s linear infinite}
-.portal:hover{scale:1.03}.portal:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 40%,#fff5 50%,#0000 60%) 200% 0/250% 100%;animation:foil 3s linear infinite}
-.portal.inside{background:#2f5b4c;box-shadow:0 8px 0 #5a3418}
 a.b{display:inline-block;text-decoration:none;color:var(--ink);font-weight:700}

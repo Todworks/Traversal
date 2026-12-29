@@ -1,6 +1,6 @@
 # Traversal
 
-A crumbling-floor board game for 2–4 players. Svelte 5, TypeScript, Vite, Three.js (Beyond) and PeerJS (multiplayer).
+A crumbling-floor board game for 2–4 players. Svelte 5, TypeScript, Vite and PeerJS (multiplayer).
 
 ## Run it
 Needs Node 22.
@@ -15,14 +15,13 @@ Needs Node 22.
 Push to the Git repository connected to Vercel. Vercel detects Vite and needs no config file.
 
 ## Architecture
-Dependencies point downward only: modes → ui/beyond → game → core.
+Dependencies point downward only: modes → ui → game → core.
 
 | Folder | What lives there |
 |---|---|
 | `src/core` | Rules, maps and `match.ts` (every move as a validated message). No screen code. |
 | `src/game` | Shared logic: the play controller, effects director, card choices, preferences. |
 | `src/ui` | Screens and components: one `GameScreen` for every full board. |
-| `src/beyond` | 3D renderer and interface. |
 | `src/modes` | Thin entry points: `Local`, `Host` (table, `#host`), `Join` (phone, `#join=CODE`). |
 | `src/mp` | Networking and phone controller. |
 

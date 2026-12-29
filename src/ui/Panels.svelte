@@ -1,10 +1,10 @@
 <script lang="ts">
   import Card from './Card.svelte'
   import Replay from './Replay.svelte'
+  import Changelog from './Changelog.svelte'
   import { CARDS, type Card as CardType } from '../core/engine.ts'
   import { TILES, TILE_INFO, type CardId } from '../game/cards.ts'
   import { STYLES } from '../game/cosmetics.ts'
-  import { LOG } from '../game/changelog.ts'
   import { prefs } from '../game/prefs.svelte.ts'
   import { music } from '../game/fx.ts'
   import type { Play } from '../game/play.svelte.ts'
@@ -32,9 +32,7 @@
     {#each Object.entries(STYLES) as [kind,list]}<p>{kind=='board' ? 'Board style' : kind=='table' ? 'Table' : 'Card style'}</p><div class="maps">{#each Object.entries(list) as [id,name]}<button class={['mapcard', 'swatch-'+kind+'-'+id, {on:prefs.look[kind as 'board']==id}]} onclick={() => prefs.look[kind as 'board'] = id}><i></i>{name}</button>{/each}</div>{/each}
     <button class="b" onclick={close}>Done</button></div>
 {:else if ui.panel=='notes'}
-  <div class="curtain top"><h2>Update log</h2>
-    {#each LOG as u}<article class={['note','update',{major:u.major}]}><header><b>{u.v} — {u.title}</b><span>{u.major ? 'Major update' : 'Patch'} · {u.date}</span></header><ul>{#each u.notes as line}<li>{line}</li>{/each}</ul></article>{/each}
-    <button class="b" onclick={close}>Close</button></div>
+  <Changelog onclose={close} />
 {:else if ui.panel=='rules'}
   <div class="curtain"><h2>Rules</h2>
     <p>Each turn: draw 1 card (hand limit 5), play up to one power card, then move once.</p>

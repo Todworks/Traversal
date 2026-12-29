@@ -1,0 +1,52 @@
+.journal{position:fixed;inset:0;z-index:11;overflow-y:auto;overflow-x:clip;padding:0 14px 60px;color:#2a1b12;background:repeating-linear-gradient(91deg,#7a4a26 0 7px,#6e4020 7px 13px,#80502b 13px 22px)}
+.jhead{position:sticky;top:0;z-index:5;margin:0 -14px 18px;padding:10px;text-align:center;background:#2f5b4cf2;border-bottom:6px solid #8a5530;color:#ffd35c}
+.jhead h2{font-size:clamp(1.3rem,6vw,2.2rem);text-shadow:0 4px 0 #2a1b12}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}.chips button{border:2px solid #2a1b12;border-radius:99px;background:#f7ead0;padding:3px 12px;box-shadow:0 3px 0 #0007}.chips button.on{background:#ffd35c}.chips .x{background:#e2604a;color:#fff}
+.trail{list-style:none;margin:0 auto;padding:0 0 0 40px;max-width:620px;position:relative}
+.trail:before{content:"";position:absolute;left:6px;top:0;bottom:0;width:22px;background:repeating-linear-gradient(#f1dfb4 0 20px,#7a5a32 20px 24px,#0000 24px 28px)}
+.walker{position:fixed;z-index:4;width:30px;height:40px;left:max(17px,calc(50% - 313px));transition:top .25s;pointer-events:none}.walker span{display:block;animation:jhop .35s}.walker svg{width:30px;height:40px;stroke:#fff;stroke-width:1.5;filter:drop-shadow(0 4px 2px #000a)}@keyframes jhop{50%{translate:0 -14px}}
+.page{position:relative;margin:0 0 34px;background:#f7e9c4;border-radius:6px 14px 8px 12px;box-shadow:0 8px 0 #4a2a12,0 16px 30px #0008;padding:18px 18px 12px;opacity:0;translate:60px 30px;rotate:3deg;transition:.55s cubic-bezier(.2,1.5,.4,1)}
+.page.seen{opacity:1;translate:0;rotate:var(--r,-.8deg)}.page:nth-child(even){--r:1deg}
+.page:before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;translate:-50%;rotate:-3deg;background:#ffd35ccc;box-shadow:0 1px 3px #0005}
+.page h3{font:400 1.45rem 'Alfa Slab One',serif;margin:2px 0}.page ul{margin:8px 0 4px;padding-left:20px;text-align:left}.page small{opacity:.65}.page .line{font:italic 700 1.05rem 'Andada Pro',serif;margin:4px 0}
+.tag{float:right;font:400 1.1rem 'Alfa Slab One',serif;background:#2f5b4c;color:#ffd35c;border-radius:8px;padding:3px 10px;rotate:4deg}
+.page.patch{margin-left:48px;font-size:.85rem;background:#ffe58a;padding:10px 14px}.page.patch h3{font-size:1rem}.page.patch:before{width:44px;height:14px;background:#d9775fcc}
+.page.milestone{overflow:hidden;text-align:center;isolation:isolate;margin-left:-6px;padding:26px 18px 20px;border:8px double #7a3d00;background:radial-gradient(circle at 50% 22%,#fff6c4,#ffc83a 55%,#e8862a);box-shadow:0 10px 0 #5a2a00,0 0 46px 8px #ffb300aa}
+.page.milestone:before{display:none}.page.milestone ul{display:inline-block}
+.page .rays{position:absolute;z-index:-1;width:200%;aspect-ratio:1;left:-50%;top:-60%;background:repeating-conic-gradient(#fff5 0 7deg,#0000 7deg 18deg);animation:spin 30s linear infinite}
+.giant{display:block;font:400 clamp(6rem,30vw,11rem)/.95 'Alfa Slab One',serif;color:#fff3b0;-webkit-text-stroke:3px #5a2a00;text-shadow:0 6px 0 #b05a00,0 12px 0 #5a2a00,0 22px 24px #0007}
+.seen .giant{animation:slamdown .8s cubic-bezier(.3,1.7,.5,1) .15s both}@keyframes slamdown{from{scale:4;opacity:0;rotate:-20deg}}
+.page.milestone h3{font-size:clamp(1.7rem,8vw,2.8rem);margin-top:14px}
+.seal{position:absolute;top:14px;right:-4px;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:400 .7rem 'Alfa Slab One',serif;color:#ffe7c2;background:radial-gradient(#d9483a,#8a1c14);border:4px dashed #ffb08a;box-shadow:0 5px 8px #0007;rotate:14deg}
+.phases{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px;text-align:left}.phases li{display:flex;gap:10px;align-items:center;background:#fff6df;border:2px solid #2a1b12;border-radius:8px;padding:4px 8px;font-weight:700}.phases b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2f5b4c;color:#ffd35c}
+.seen .phases li{animation:phase .5s var(--d) both}@keyframes phase{from{translate:-120% 0;opacity:0}}
+/* dioramas */
+.demo{position:relative;height:150px;margin:10px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:5px solid #8a5530;background:radial-gradient(#3f7562,#1d3d32);box-shadow:inset 0 0 24px #000a}
+.dboard{position:relative;display:grid;grid-template-columns:repeat(7,30px);grid-auto-rows:30px;gap:3px;padding:5px;background:#1a0f09;border-radius:6px}.dboard i{background:#f1dfb4;border-radius:4px;box-shadow:0 3px 0 #7a5a32}.dboard i.gold{background:#f0bd3c;animation:dglow 1s infinite alternate}@keyframes dglow{to{box-shadow:0 0 14px 5px #ffd35c}}
+.dboard i.falls{animation:dfall 3.2s var(--d) infinite}@keyframes dfall{45%{transform:none;opacity:1}60%{transform:scale(.2) rotate(70deg);opacity:0}85%{opacity:0}}
+.dhop{position:absolute;left:5px;top:38px;width:30px;height:36px;margin-top:-8px;animation:dwalk 4s infinite}.dhop svg,.dpiece svg,.dphone svg{width:100%;height:100%;stroke:#fff;stroke-width:1.2}
+@keyframes dwalk{0%{translate:0}8%{translate:16px -30px}16%{translate:33px 0}24%{translate:49px -30px}32%{translate:66px 0}40%{translate:82px -30px}48%,60%{translate:99px 0}68%{translate:132px -40px;rotate:180deg}76%{translate:165px 0;rotate:360deg}100%{translate:198px 0;rotate:360deg}}
+.dcard{position:absolute;width:54px;height:80px;display:grid;place-items:center;background:#fff6df;border:4px double #2a1b12;border-radius:8px;box-shadow:0 6px 10px #0008;transform-origin:50% 220%;animation:fan 3s var(--d) infinite}.dcard svg{width:32px;height:32px}
+@keyframes fan{0%,10%{rotate:0deg;translate:0 130px}30%,75%{rotate:calc(var(--i)*13deg);translate:0}95%,100%{rotate:0deg;translate:0 -150px}}
+.dmap{width:62px;height:92px;border-radius:8px;border:3px solid #f1dfb4;background:repeating-conic-gradient(var(--c) 0 25%,#f1dfb4 0 50%) 0 0/24px 24px;animation:dbob 4s var(--d) infinite}@keyframes dbob{15%{translate:0 -24px;scale:1.2;rotate:6deg}30%{translate:0;scale:1}}
+.dwheel{width:112px;height:112px;border-radius:50%;border:6px solid #ffd35c;background:conic-gradient(#c0392b 0 25%,#2867a8 0 50%,#2f8a57 0 75%,#8a2fc4 0);animation:dspin 2.6s cubic-bezier(.3,.8,.2,1) infinite}@keyframes dspin{to{rotate:1080deg}}
+.dpin{position:absolute;top:6px;color:#fff;font-size:1.4rem}.dcrate{position:absolute;right:12%;bottom:18px;width:44px;height:44px;display:grid;place-items:center;background:#b5651d;border:3px solid #ffd35c;color:#ffd35c;font:400 1.4rem 'Alfa Slab One';animation:ddrop 2.6s infinite}@keyframes ddrop{0%{translate:0 -160px;rotate:180deg}30%,100%{translate:0;rotate:0deg}42%{scale:1.3 .7}}
+.dcoin{position:absolute;top:-16px;width:14px;height:14px;border-radius:50%;background:#ffc400;border:2px solid #7a5000;animation:drain 2.2s var(--d) linear infinite}@keyframes drain{to{translate:0 190px;rotate:y 720deg}}
+.dart{position:absolute;width:64px;height:64px;animation:orbit 9s linear infinite;animation-delay:calc(var(--i)/var(--n)*-9s)}.dart .scene-art,.dart.solo .scene-art{width:100%;height:100%;border-radius:50%;border:3px solid #ffd35c}
+@keyframes orbit{0%{translate:-120px 0;scale:.7;z-index:1}25%{translate:0 24px;scale:1.45;z-index:3}50%{translate:120px 0;scale:.7;z-index:1}75%{translate:0 -28px;scale:.45;z-index:0}100%{translate:-120px 0;scale:.7}}
+.dpiece{width:42px;height:54px;animation:dbob 2.4s var(--d) infinite}
+.dart.solo{width:100px;height:100px;animation:dshake .9s infinite}@keyframes dshake{10%,30%{translate:-6px 3px}20%,40%{translate:6px -3px}50%,100%{translate:0}}
+.dgauge{position:absolute;left:14px;bottom:14px;display:flex;flex-direction:column-reverse;gap:5px}.dgauge i{width:30px;height:18px;background:#0005;border-radius:4px;animation:heat 3s infinite}.dgauge i:nth-child(2){animation-delay:.3s}.dgauge i:nth-child(3){animation-delay:.6s}.dgauge i:nth-child(4){animation-delay:.9s}.dgauge i:nth-child(5){animation-delay:1.2s}@keyframes heat{30%,70%{background:#ff6a1f;box-shadow:0 0 10px #ff6a1f}}
+.dember{position:absolute;bottom:-8px;width:6px;height:6px;border-radius:50%;background:#ff8a2a;box-shadow:0 0 8px 2px #ff3b00;animation:dember 2.4s var(--d) linear infinite}@keyframes dember{to{translate:20px -170px;opacity:0}}
+.d-beyond .dboard{filter:grayscale(.8);animation:retire 4s infinite}@keyframes retire{0%,20%{transform:perspective(300px) rotateX(48deg) rotate(-12deg)}55%,85%{transform:none}}
+.stamp{position:absolute;font:400 2rem 'Alfa Slab One';color:#e2604a;border:5px solid #e2604a;border-radius:8px;padding:0 12px;rotate:-14deg;background:#1d3d32cc;animation:stampin 4s infinite}@keyframes stampin{0%,50%{opacity:0;scale:3}60%,95%{opacity:1;scale:1}}
+.d-table .dboard{scale:.72}.dphone{position:absolute;width:38px;height:62px;padding:6px;background:#2a1b12;border:3px solid var(--c);border-radius:9px;box-shadow:0 0 14px var(--c);animation:dbuzz 2s var(--d) infinite}
+.dphone i{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 4px var(--c);animation:send 2s var(--d) infinite}
+.p0{left:8px;top:8px;--x:110px;--y:40px}.p1{right:8px;top:8px;--x:-110px;--y:40px}.p2{left:8px;bottom:8px;--x:110px;--y:-40px}.p3{right:8px;bottom:8px;--x:-110px;--y:-40px}
+@keyframes send{0%{translate:0;opacity:1}55%,100%{translate:var(--x) var(--y);opacity:0}}@keyframes dbuzz{5%,15%{rotate:-7deg}10%,20%{rotate:7deg}25%{rotate:0deg}}
+.dphone.solo{position:relative;width:64px;height:108px;display:grid;place-items:center;color:#ffd35c}
+.dpage{position:absolute;width:90px;height:112px;left:50%;background:#f7e9c4 repeating-linear-gradient(#0000 0 12px,#8a553055 12px 14px);border:2px solid #2a1b12;transform-origin:left}.dpage.flip{animation:turnpage 2.2s infinite}@keyframes turnpage{60%,100%{transform:perspective(400px) rotateY(-180deg)}}
+.end{text-align:center;color:#f1dfb4;font-weight:700}
+@media(max-width:520px){.walker{left:17px}.dboard{scale:.85}}
+@media(prefers-reduced-motion:reduce){.journal *,.journal *:before{animation:none!important;transition:none!important}.page{opacity:1;translate:0}}
+.bookpawn{position:absolute;left:24%;bottom:22px;width:54px;height:70px}

@@ -8,22 +8,17 @@
   import { prefs } from '../game/prefs.svelte.ts'
   import { read, KEY } from '../game/store.ts'
   import { LOG, VERSION } from '../game/changelog.ts'
-  import '../beyond/beyond.css'
   const p = createPlay()
   const saved = read(KEY), live = saved?.v==newState().v && saved.phase!='setup' && saved.phase!='over'
   const table = read('traversal-host')
   let code = $state('')
   const go = (hash: string) => location.hash = hash
   const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {})
-  $effect(() => { document.body.classList.toggle('beyond',prefs.beyond); document.body.classList.add('at-home'); return () => document.body.classList.remove('beyond','at-home') })
+  $effect(() => { document.body.classList.add('at-home'); return () => document.body.classList.remove('at-home') })
 </script>
 <div class="drift" aria-hidden="true">{#each Array(22) as _,i}<i style:left="{i*47%100}%" style:animation-delay="{-i*1.7}s" style:animation-duration="{18+i%7*3}s" class={['','g','r','p'][i%4]}></i>{/each}</div>
 <main class="menu-home">
-  <header in:fly={{y:-40}}><h1 class="logo">Traversal</h1>{#if prefs.beyond}<div class="beyond-mark">BEYOND</div>{/if}<p>The floor is disappearing. Grab the gold.</p></header>
-  <div class="styles" role="radiogroup" aria-label="Game style">
-    <button role="radio" aria-checked={!prefs.beyond} class={{on:!prefs.beyond}} onclick={() => prefs.beyond = false}><b>Classic</b><small>Cozy tabletop</small></button>
-    <button role="radio" aria-checked={prefs.beyond} class={{on:prefs.beyond}} onclick={() => prefs.beyond = true}><b>Beyond</b><small>Full 3D</small></button>
-  </div>
+  <header in:fly={{y:-40}}><h1 class="logo">Traversal</h1><p>The floor is disappearing. Grab the gold.</p></header>
   {#if live}<button class="door continue" in:fly={{y:30}} onclick={() => go('play')}><Icon n="rewind" /><span><b>Continue match</b><small>Round {saved.round} · {saved.P.map((q: {name:string}) => q.name).join(', ')}</small></span></button>{/if}
   <nav>
     <button class="door" in:fly={{y:40,delay:80}} onclick={() => go('play')}><Icon n="step" /><span><b>{live ? 'This device' : 'Play here'}</b><small>Pass one device around, 2–4 players</small></span></button>

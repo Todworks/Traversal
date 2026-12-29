@@ -9,7 +9,7 @@
   import { untrack } from 'svelte'
   const stored = read(KEY), saved = stored?.v==newState().v ? stored : null
   const p = createPlay({ saved })
-  let skip = $state(true), no3d = $state(false)
+  let skip = $state(true)
   // Save settled states only, so a reload can never re-roll a choice.
   $effect(() => { const json = JSON.stringify(p.g); if (!p.g.prompt || p.g.prompt.ghost) write(KEY, { ...JSON.parse(json), prompt:null }) })
   $effect(() => { if (prefs.dev && skip && p.g.phase=='pass') { const me = p.g.P[p.g.cur]; if (me) me.seen = true; untrack(() => { p.ui.sel = null; p.e.reveal() }) } })
@@ -22,5 +22,5 @@
   }
 </script>
 <svelte:window onkeydown={keys} />
-<GameScreen {p} bind:skip onfail={() => { prefs.beyond = false; no3d = true }} />
-{#if p.g.phase=='setup'}<Setup {p} {no3d} />{/if}
+<GameScreen {p} bind:skip />
+{#if p.g.phase=='setup'}<Setup {p} />{/if}

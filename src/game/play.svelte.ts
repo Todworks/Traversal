@@ -1,7 +1,6 @@
 /** One controller behind every full game screen: pass-and-play and the multiplayer table. */
 import { newState, isMove, type State, type Card, type Fx } from '../core/engine.ts'
 import { createMatch, type Intent } from '../core/match.ts'
-import type { Scene } from '../beyond/scene.ts'
 import type { Model } from './cosmetics.ts'
 import { createDirector } from './director.svelte.ts'
 import { choices, type Choice } from './cards.ts'
@@ -9,14 +8,13 @@ import { prefs } from './prefs.svelte.ts'
 import { music } from './fx.ts'
 
 export type SeatLook = { model: Model, color: string, trail: string }
-type Options = { saved?: State|null, table?: { seats: () => SeatLook[], beyond: () => boolean, changed: () => void, leave: () => void, fx?: (e: { t: Fx, text: string, n?: number, actor: number, card?: string }) => void } }
+type Options = { saved?: State|null, table?: { seats: () => SeatLook[], changed: () => void, leave: () => void, fx?: (e: { t: Fx, text: string, n?: number, actor: number, card?: string }) => void } }
 
 export function createPlay({ saved, table }: Options = {}) {
   const g = $state(saved ?? newState())
-  const ui = $state({ view: null as Scene|null, sel: null as string|null, aim: null as number|null, inspect: null as string|null, panel: null as null|'menu'|'rules'|'log'|'wardrobe'|'notes'|'replay', reveal: false, mark: null as number|null, destiny: true })
+  const ui = $state({ sel: null as string|null, aim: null as number|null, inspect: null as string|null, panel: null as null|'menu'|'rules'|'log'|'wardrobe'|'notes'|'replay', reveal: false, mark: null as number|null, destiny: true })
   const seats = () => table ? table.seats() : prefs.look.seats
-  const beyond = () => table ? table.beyond() : prefs.beyond
-  const d = createDirector(g, () => ({ view: ui.view, beyond: beyond(), seats: seats() }))
+  const d = createDirector(g, () => ({ seats: seats() }))
   const match = createMatch(g, (t,text,n) => {
     d.emit(t,text,n)
     // Phones get the same moments, so they can celebrate too.
@@ -52,7 +50,7 @@ export function createPlay({ saved, table }: Options = {}) {
   }
   function drop(c: Choice, x: number, y: number) {
     const el = document.elementsFromPoint(x,y).find(n => n instanceof HTMLElement && n.dataset.i) as HTMLElement|undefined
-    const spot = ui.view ? ui.view.pick(x,y) : el ? Number(el.dataset.i) : null
+    const spot = el ? Number(el.dataset.i) : null
     if (spot==null || c.why) return
     ui.sel = c.key
     const legal = targets.includes(spot)
@@ -89,7 +87,7 @@ export function createPlay({ saved, table }: Options = {}) {
   }
   const dev = Object.fromEntries(Object.entries(e.dev).map(([k,f]) => [k, (...a: unknown[]) => { (f as (...x: unknown[]) => void)(...a); settle() }])) as typeof e.dev
 
-  return { g, ui, d, e, dev, table, seats, beyond, send, select, playChosen, tap, drop, start, ready, preview, settle, apply: match.apply, owners: match.owners, open: match.open, view: match.view,
+  return { g, ui, d, e, dev, table, seats, send, select, playChosen, tap, drop, start, ready, preview, settle, apply: match.apply, owners: match.owners, open: match.open, view: match.view,
     get me() { return g.P[g.cur] }, get myTurn() { return local() && !g.prompt }, get hand() { return hand }, get chosen() { return chosen }, get targets() { return targets }, get current() { return current } }
 }
 export type Play = ReturnType<typeof createPlay>

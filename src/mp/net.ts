@@ -8,7 +8,7 @@ export type Profile = { name: string, model: Model, color: string, trail: string
 /** `since` is when the phone went quiet (0 while connected). `open` lets a new phone take the seat. */
 export type Seat = Profile & { token: string, online: boolean, since: number, open?: boolean }
 export type PublicSeat = Omit<Seat,'token'>
-export type Lobby = { seats: PublicSeat[], map: string, beyond: boolean, running: boolean }
+export type Lobby = { seats: PublicSeat[], map: string, running: boolean }
 export const TAUNTS = ['Nice one!','Oh no…','You’ll regret that','Hurry up!','Good game']
 export type FxEvent = { t: Fx, text: string, n?: number, actor: number, card?: string }
 export type ToHost = { type: 'join', token: string, profile: Profile } | { type: 'leave' } | { type: 'act', intent: Intent } | { type: 'say', i: number } | { type: 'pong' }
@@ -28,7 +28,7 @@ function clean(p: Profile): Profile|null {
 }
 
 type Table = {
-  code: string, restore: Seat[], settings: () => { map: string, beyond: boolean }, running: () => boolean,
+  code: string, restore: Seat[], settings: () => { map: string }, running: () => boolean,
   changed: (seats: Seat[]) => void, status: (text: string) => void, act: (seat: number, intent: Intent) => void, sync: (seat: number) => void, said: (seat: number, text: string) => void,
 }
 export function host(t: Table) {
