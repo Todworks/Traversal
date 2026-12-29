@@ -3,7 +3,6 @@
   import { MAPS, makeBoard, HOMES3, type MapId } from '../core/maps.ts'
   import { HOME } from '../core/engine.ts'
   import { COLORS, MODELS, TRAILS, type Model } from '../game/cosmetics.ts'
-  import { LOG, VERSION } from '../game/changelog.ts'
   import { prefs } from '../game/prefs.svelte.ts'
   import { read, write, KEY } from '../game/store.ts'
   import type { Play } from '../game/play.svelte.ts'
@@ -21,7 +20,7 @@
     else { write(KEY+'n',names); p.start(n, p.ui.destiny, map) }
   }
 </script>
-<div class="curtain setup"><h1 class="logo">Traversal</h1>{#if prefs.beyond}<div class="beyond-mark">BEYOND</div>{/if}<button class="version" onclick={() => p.ui.panel = 'notes'}>Version {VERSION} · What’s new: {LOG[0].title} ›</button><p>Pull up a chair</p>
+<div class="curtain setup"><h1 class="logo">Traversal</h1>{#if prefs.beyond}<div class="beyond-mark">BEYOND</div>{/if}<p>Pull up a chair</p>
   <div class="seats">{#each names as _, i}{@const n = names[i].trim() ? names.slice(0,i).filter(s => s.trim()).length : i}
     <div class={['seat', {empty:!names[i].trim()}]} style:--c={seats[n].color}>
       <button class="model" aria-label="Change pawn model" onclick={() => cycle(n)}><Piece big model={seats[n].model} color={seats[n].color} /><small>{seats[n].model} ↻</small></button>
@@ -33,9 +32,7 @@
   <div class="maps">{#each Object.entries(MAPS) as [id,name]}<button class={['mapcard', id, {on:map==id}]} aria-pressed={map==id} onclick={() => map = id as MapId}><i></i>{name}</button>{/each}</div>
   <label><input type="checkbox" bind:checked={p.ui.destiny}> Final Destiny in play</label>
   <button class="b go-btn" onclick={start}>Deal the cards</button><p role="alert">{error}</p>
-  <div><button class="b" onclick={() => p.ui.panel = 'rules'}>Rules</button><button class="b" onclick={() => p.ui.panel = 'wardrobe'}>Wardrobe</button><button class="b" onclick={() => p.ui.panel = 'notes'}>Update log</button><a class="b" href="#host">Multiplayer</a></div>
+  <div><a class="b" href="#home">Main menu</a><button class="b" onclick={() => p.ui.panel = 'rules'}>How to play</button><button class="b" onclick={() => p.ui.panel = 'wardrobe'}>Wardrobe</button></div>
   <label><input type="checkbox" bind:checked={prefs.dev}> Dev mode (for testing)</label>
   {#if no3d}<p role="alert">This device couldn’t start 3D graphics, so you’re on the classic board.</p>{/if}
-  <button class={['portal', {inside:prefs.beyond}]} onclick={() => { prefs.beyond = !prefs.beyond; document.querySelector('.setup')?.scrollTo({top:0,behavior:'smooth'}) }}>
-    <i></i><small>{prefs.beyond ? 'Return to' : 'Step into'}</small><strong>{prefs.beyond ? 'Classic Traversal' : 'TRAVERSAL: BEYOND'}</strong><small>{prefs.beyond ? 'The original tabletop' : 'Same rules. A whole new world of 3D.'}</small></button>
 </div>

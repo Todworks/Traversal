@@ -2,8 +2,10 @@
   import Piece from '../ui/Piece.svelte'
   import { COLORS, MODELS, TRAILS, type Model } from '../game/cosmetics.ts'
   import { MAPS, type MapId } from '../core/maps.ts'
-  import { join, type Lobby, type Profile, type Seat } from '../mp/net.ts'
+  import { join, type Lobby, type Profile, type PublicSeat } from '../mp/net.ts'
   import Controller from '../mp/Controller.svelte'
+  import PhoneFx from '../mp/PhoneFx.svelte'
+  let fx = $state<PhoneFx>()
   import type { View, Intent } from '../core/match.ts'
   let { code }: { code: string } = $props()
   const read = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
@@ -13,16 +15,18 @@
   const stored = (() => { try { return JSON.parse(read('traversal-profile') ?? 'null') as Profile|null } catch { return null } })()
   let me = $state<Profile>(stored ?? { name:'', model:'pawn', color: COLORS[Math.random()*COLORS.length|0], trail:'none' })
   let status = $state('connecting'), lobby = $state<Lobby|null>(null), you = $state(-1), problem = $state(''), wanted = read('traversal-seat')
-  const sit = () => { problem = ''; write('traversal-profile',JSON.stringify(me)); wanted = read('traversal-room-code'); link.send({ type:'join', token, profile: $state.snapshot(me) }) }
-  let game = $state<{ view: View, seats: Omit<Seat,'token'>[] }|null>(null)
+  const sit = () => { problem = ''; write('traversal-profile',JSON.stringify(me)); wanted = code; link.send({ type:'join', token, profile: $state.snapshot(me) }) }
+  let game = $state<{ view: View, seats: PublicSeat[] }|null>(null)
+  const say = (i: number) => link.send({ type:'say', i })
   const act = (intent: Intent) => link.send({ type:'act', intent })
   // Keep the phone awake while seated.
   const awake = () => { if (document.visibilityState=='visible') navigator.wakeLock?.request('screen').catch(() => {}) }
   $effect(() => { if (you<0) return; awake(); document.addEventListener('visibilitychange',awake); return () => document.removeEventListener('visibilitychange',awake) })
   // svelte-ignore state_referenced_locally
   const link = join(code, m => {
-    if (m.type=='game') game = { view: m.view, seats: m.seats }
-    else if (m.type=='lobby') { if (!m.lobby.running) game = null; lobby = m.lobby; you = m.you; if (game && m.you<0) game = null; if (you>=0) write('traversal-seat',code) }
+    if (m.type=='fx') fx?.handle(m.e)
+    else if (m.type=='game') game = { view: m.view, seats: m.seats }
+    else if (m.type=='lobby') { if (!m.lobby.running) game = null; lobby = m.lobby; you = m.you; if (game && m.you<0) game = null; if (you>=0) { write('traversal-seat',code); wanted = code } }
     else { problem = m.reason; you = -1; write('traversal-seat','') }
   }, s => { status = s; if (s=='open' && wanted==code) setTimeout(sit) })
   $effect(() => () => link.close())
@@ -32,7 +36,7 @@
 <main class="mp">
   {#if game && you>=0}
     {#if status!='open'}<p class="note" role="alert">Reconnecting to the table…</p>{/if}
-    <Controller view={game.view} seats={game.seats} send={act} />
+    <PhoneFx bind:this={fx} view={game.view} seats={game.seats}><Controller view={game.view} seats={game.seats} send={act} {say} /></PhoneFx>
   {:else}
   <h1 class="logo">Traversal</h1><p>Room <b class="code">{code}</b></p>
   <p role="status">{status=='open' ? 'Connected to the table' : status=='noroom' ? 'No table found with that code. Still trying…' : status=='lost' ? 'Connection lost. Reconnecting…' : 'Connecting…'}</p>
@@ -51,4 +55,5 @@
     <button class="b go-btn" onclick={sit} disabled={status!='open' || !me.name.trim()}>Take a seat</button>
   {/if}
   {/if}
+  {#if you<0}<a class="b" href="#home">Main menu</a>{/if}
 </main>

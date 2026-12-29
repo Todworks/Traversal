@@ -28,4 +28,4 @@ Dependencies point downward only: modes → ui/beyond → game → core.
 
 A rule change goes in `core`. A new card also needs an icon or artwork in `ui`, and every mode then gets it.
 
-Not yet built: restoring a multiplayer match after the table refreshes, and skipping an absent player.
+The table saves its match in the browser, so a refresh resumes it and phones reconnect on their own.

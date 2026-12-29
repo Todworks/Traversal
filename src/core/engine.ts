@@ -321,5 +321,7 @@ export function createEngine(g: State, emit: (t: Fx, text: string, n?: number) =
     ghost: act(() => { const r = rivals(me()); if (r.length>1) kill(r[0],' was ghosted by the dev.'); else g.log.push('Need 3+ players to keep the match going.') }),
     end: act(finish),
   }
-  return { dev, toggle, useSuper, launch, targets, holes, why, rescue, ghost, start, reset, reveal, step, play, special, giveUp, cancel, at, hole, canMove }
+  /** For a player who has left: pass their turn without playing it. */
+  const skip = () => { if (g.phase!='turn') return; g.prompt = null; g.extra = false; g.log.push(me().name+'’s turn was skipped.'); if (me().alive) end(); else next() }
+  return { skip, dev, toggle, useSuper, launch, targets, holes, why, rescue, ghost, start, reset, reveal, step, play, special, giveUp, cancel, at, hole, canMove }
 }

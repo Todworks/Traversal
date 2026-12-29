@@ -10,7 +10,10 @@
   import type { Play } from '../game/play.svelte.ts'
   let { p }: { p: Play } = $props()
   const g = $derived(p.g), ui = $derived(p.ui)
-  const close = () => ui.panel = null
+  // Leaving a match takes two taps.
+  let sure = $state('')
+  const confirm = (what: string, fn: () => void) => { if (sure==what) { sure = ''; fn() } else sure = what }
+  const close = () => { sure = ''; ui.panel = null }
   const tile = $derived(ui.inspect?.startsWith('tile') ? g.T[Number(ui.inspect.slice(4))] : null)
 </script>
 {#snippet legend()}{#each TILES as [k,n,d]}<li><i class="t {k}"></i><b>{n}</b> {d}</li>{/each}{/snippet}
@@ -19,8 +22,9 @@
     <p>House rules</p>{#each ['sudden','crates'] as const as r}<label><input type="checkbox" checked={!g.off?.[r]} onchange={() => p.e.toggle(r)}> {r=='sudden' ? 'Sudden death' : 'Mystery crates'}</label>{/each}
     <label>Effects <input type="range" min="0" max="1" step=".1" bind:value={prefs.sfx}></label><label>Music <input type="range" min="0" max="1" step=".1" bind:value={prefs.music} onchange={music}></label>
     <button class="b" onclick={close}>Resume</button>
-    {#if g.P.length}<button class="b" onclick={() => p.start(g.P.map(q => q.name))}>Restart match</button>
-      <button class="b" onclick={() => { close(); if (p.table) p.table.leave(); else { ui.sel = null; p.e.reset() } }}>{p.table ? 'Back to lobby' : 'Quit to setup'}</button>{/if}</div>
+    {#if g.P.length}<button class="b" onclick={() => confirm('restart', () => p.start(g.P.map(q => q.name)))}>{sure=='restart' ? 'Tap again to restart' : 'Restart match'}</button>
+      <button class="b" onclick={() => confirm('quit', () => { close(); if (p.table) p.table.leave(); else { ui.sel = null; p.e.reset() } })}>{sure=='quit' ? 'Tap again to end the match' : p.table ? 'Back to lobby' : 'Quit to setup'}</button>{/if}
+    {#if !p.table}<a class="b" href="#home">Main menu (match is saved)</a>{/if}</div>
 {:else if ui.panel=='log'}
   <div class="curtain"><h2>Match history</h2><ol class="note log">{#each g.log as l}<li>{l}</li>{/each}</ol><button class="b" onclick={close}>Close</button></div>
 {:else if ui.panel=='wardrobe'}

@@ -65,5 +65,5 @@ export function createMatch(g: State, emit?: Parameters<typeof createEngine>[1])
       prompt: q ? { text: q.text, cells: q.busy ? [] : [...q.cells], options: (q.options ?? []).map(o => o.label), cancel: q.busy ? '' : q.ghost ? 'Skip' : q.done ? 'Done' : 'Cancel' } : null,
     }
   }
-  return { g, engine: e, apply, view, open }
+  return { owners: trapOwner, g, engine: e, apply, view, open }
 }

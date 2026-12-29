@@ -1,5 +1,7 @@
-export const VERSION = '2.0 beta 3'
+export const VERSION = '2.0.1'
 export const LOG: { v: string, date: string, title: string, major?: boolean, notes: string[] }[] = [
+  { v:'2.0.1', date:'29 Dec 2026', title:'Phones on Fire', notes:['Card scenes, dice, jackpots and knockouts now play on phones','Candlelit, foil-shining, shaking phone screens'] },
+  { v:'2.0', date:'27 Dec 2026', title:'The Full Table', major:true, notes:['A new home screen for every way to play','The table survives refreshes, and absent players can be skipped or replaced','Phone splash effects and table reactions','Keyboard controls, map zoom and confirm-before-quit'] },
   { v:'2.0 beta 3', date:'27 Dec 2026', title:'One Engine, One Table', major:true, notes:['The multiplayer table now has the full game’s effects, including Beyond','Rebuilt inner architecture shared by every mode'] },
   { v:'2.0 beta 2', date:'27 Dec 2026', title:'Phones as Hands', major:true, notes:['Start multiplayer matches and play them from your phone'] },
   { v:'2.0 beta', date:'26 Dec 2026', title:'Multiplayer Lobby', major:true, notes:['Host a table and join it from phones with a QR code','Pass-and-play is unchanged'] },
