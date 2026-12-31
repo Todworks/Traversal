@@ -59,7 +59,7 @@ table{border-collapse:collapse}td,th{padding:4px 8px}
 .pawn b{position:absolute;bottom:2px;font-size:.6rem;text-shadow:0 1px 2px #000}
 @keyframes hop{45%{transform:translateY(-70%) scale(.9,1.2)}85%{transform:scale(1.25,.75)}}
 @keyframes bob{50%{translate:0 -2px}}
-.shake{animation:shake .5s}@keyframes shake{20%,60%{translate:-9px 4px}40%,80%{translate:9px -4px}}
+.shake{animation:shake .5s}@keyframes shake{20%,60%{translate:-3px 1px}40%,80%{translate:3px -1px}}
 .sp{position:relative;overflow:hidden}.sp:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#0000 35%,#fff6 50%,#0000 65%) 200% 0/250% 100%;animation:foil 3s infinite}
 @keyframes foil{to{background-position:-100% 0}}
 .warn{background:#e2604a;color:var(--ink);padding:2px 8px;border-radius:6px}
@@ -266,22 +266,6 @@ body[data-cards=wood] .card:not(.sp){background:repeating-linear-gradient(95deg,
 .doomclock{position:fixed;top:6px;right:6px;z-index:5;background:#7a0010;color:#ffd35c;border:3px solid #ffd35c;border-radius:8px;padding:4px 10px;font:400 1.1rem 'Alfa Slab One';animation:throb .5s infinite alternate}
 @keyframes throb{to{scale:1.1}}
 
-/* rising tension: --chaos scales the everyday animations */
-body{--chaos:1}body[data-heat="1"]{--chaos:1.5}body[data-heat="2"]{--chaos:2.2}body[data-heat="3"]{--chaos:3.2}
-@keyframes shake{20%,60%{translate:calc(var(--chaos)*-9px) calc(var(--chaos)*4px);rotate:calc(var(--chaos)*-.4deg)}40%,80%{translate:calc(var(--chaos)*9px) calc(var(--chaos)*-4px);rotate:calc(var(--chaos)*.4deg)}}
-@keyframes hop{45%{transform:translateY(calc(-50% - var(--chaos)*20%)) scale(.9,1.2) rotate(calc((var(--chaos) - 1)*12deg))}85%{transform:scale(calc(1.1 + var(--chaos)*.12),.7)}}
-@keyframes fall{from{transform:scale(calc(1 + var(--chaos)*.2)) rotate(calc(var(--chaos)*14deg));background:var(--paper)}50%{transform:scale(.6) rotate(calc(var(--chaos)*-10deg))}}
-body:after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0}
-body[data-heat="1"]:after{opacity:1;box-shadow:inset 0 0 90px 10px #ff8a0055}
-body[data-heat="2"]:after{opacity:1;box-shadow:inset 0 0 120px 30px #e0301e88;animation:dread 1.4s infinite}
-body[data-heat="3"]:after{opacity:1;box-shadow:inset 0 0 150px 55px #c00000bb;animation:dread .85s infinite}
-@keyframes dread{50%{opacity:.45}}
-body[data-heat="2"] .calls div{font-size:2rem}body[data-heat="3"] .calls div{font-size:2.5rem;rotate:-6deg}
-body[data-heat="2"] .crk{animation:jit .25s infinite alternate}body[data-heat="3"] .crk{animation:jit .12s infinite alternate}@keyframes jit{to{translate:1px 1px}}
-body[data-heat="2"] .table:not([class*=w-]) .board:not(.shake,.alarm,.slow){animation:tremor 2.8s infinite}
-body[data-heat="3"] .table:not([class*=w-]) .board:not(.shake,.alarm,.slow){animation:tremor 1.1s infinite}
-@keyframes tremor{0%,70%,100%{translate:0}75%{translate:calc(var(--chaos)*-1px) 1px}80%{translate:calc(var(--chaos)*1px) -1px}85%{translate:-1px}}
-@media(prefers-reduced-motion:reduce){body:after,.board,.doomclock,.crk{animation:none!important}}
 .verdict{text-align:center;padding:0 16px;max-width:100%}
 
 /* highlight reel: an old projector over the game table */
@@ -312,3 +296,7 @@ body[data-heat="3"] .table:not([class*=w-]) .board:not(.shake,.alarm,.slow){anim
 @media(prefers-reduced-motion:reduce){.reel *{animation:none!important}}
 
 a.b{display:inline-block;text-decoration:none;color:var(--ink);font-weight:700}
+
+/* calm table: nothing pulses, wobbles or shimmers while you are thinking */
+.t.wobble,.t.pt:not(.spent),.badge.hot,.hand .card.sp:not(.off),.card u,.go-btn,.slot.now:before,.doomclock,.crk path{animation:none!important}
+.calls div{font-size:1.05rem!important}

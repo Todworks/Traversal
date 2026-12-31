@@ -23,7 +23,7 @@
 <div class="curtain setup"><h1 class="logo">Traversal</h1><p>Pull up a chair</p>
   <div class="seats">{#each names as _, i}{@const n = names[i].trim() ? names.slice(0,i).filter(s => s.trim()).length : i}
     <div class={['seat', {empty:!names[i].trim()}]} style:--c={seats[n].color}>
-      <button class="model" aria-label="Change pawn model" onclick={() => cycle(n)}><Piece big model={seats[n].model} color={seats[n].color} /><small>{seats[n].model} ↻</small></button>
+      <button class="model" aria-label="Change pawn model" onclick={() => cycle(n)}><Piece big {...seats[n]} /><small>{seats[n].model} ↻</small></button>
       <input bind:value={names[i]} maxlength="12" placeholder="Empty seat" aria-label="Player {i+1}">
       {#if names[i].trim()}<div class="swatches">{#each COLORS as c}<button style:background={c} class={{on:seats[n].color==c}} disabled={seats.some((s,j) => j!=n && s.color==c)} aria-label="Colour {c}" onclick={() => prefs.look.seats[n].color = c}></button>{/each}</div>
       <select bind:value={prefs.look.seats[n].trail} aria-label="Trail">{#each Object.keys(TRAILS) as t}<option value={t}>{t=='none' ? 'No trail' : t+' trail'}</option>{/each}</select>{/if}
@@ -33,5 +33,4 @@
   <label><input type="checkbox" bind:checked={p.ui.destiny}> Final Destiny in play</label>
   <button class="b go-btn" onclick={start}>Deal the cards</button><p role="alert">{error}</p>
   <div><a class="b" href="#home">Main menu</a><button class="b" onclick={() => p.ui.panel = 'rules'}>How to play</button><button class="b" onclick={() => p.ui.panel = 'wardrobe'}>Wardrobe</button></div>
-  <label><input type="checkbox" bind:checked={prefs.dev}> Dev mode (for testing)</label>
 </div>

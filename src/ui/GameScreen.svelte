@@ -13,6 +13,8 @@
   import { CARDS, type Card as CardType } from '../core/engine.ts'
   import { TILES } from '../game/cards.ts'
   import { attach, burst, music, play } from '../game/fx.ts'
+  import DevGate from './DevGate.svelte'
+  import { dev } from '../game/devmode.svelte.ts'
   import { prefs } from '../game/prefs.svelte.ts'
   import type { Play } from '../game/play.svelte.ts'
   let { p, skip = $bindable(true) }: { p: Play, skip?: boolean } = $props()
@@ -34,6 +36,7 @@
     <p>Everyone else, eyes off the cards.</p><button class="b" onclick={() => { p.ready(); if (ui.reveal && !prefs.mute) play([392,494,587,784,988],'square',.12) }}>I’m {me.name}, I’m ready</button></div>
 {:else if g.phase=='over'}<Victory {p} />{/if}
 <Panels {p} />
+{#if dev.prompt}<DevGate />{/if}
 <canvas class="sparks" use:attach></canvas>
 {#if ui.reveal && p.myTurn && me.special}
   <div class="curtain stage"><h2>Your secret power</h2><div class="rays"></div><div class="flip"><Card id={me.special} /></div>
@@ -45,5 +48,5 @@
 {#if s.die}<Die n={s.die} />{/if}
 {#if s.dealing}<div class="deal">{#each Array(16) as _,i}<i style:--x="{((i%g.P.length)-(g.P.length-1)/2)*26}vw" style:animation-delay="{i*.09}s"></i>{/each}<h2>Dealing…</h2></div>{/if}
 {#if g.doom!=null && g.phase!='over'}<div class="doomclock" role="status">{g.doom} turns left</div>{/if}
-{#if prefs.dev && ui.panel!='replay'}<DevPanel e={{ ...p.e, dev: p.dev }} ready={g.phase=='turn' && !g.prompt} preview={p.preview} bind:skip />{/if}
+{#if dev.unlocked && ui.panel!='replay'}<DevPanel e={{ ...p.e, dev: p.dev }} ready={g.phase=='turn' && !g.prompt} preview={p.preview} bind:skip />{/if}
 <div class="calls" role="status">{#each s.calls as c (c.id)}<div class={c.t} in:scale={{start:.3}} out:fly={{y:-40}}>{c.text}</div>{/each}</div>

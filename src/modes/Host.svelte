@@ -62,7 +62,7 @@
     <section class="mp-seats">
       {#each [0,1,2,3] as i}{@const s = seats[i]}
         <div class={['mp-seat', {empty:!s, away:s && !s.online}]} style:--c={s?.color ?? '#888'}>
-          {#if s}<div class="drop-in"><Piece big model={s.model} color={s.color} /></div><b>{s.name}</b><small>{s.online ? 'Ready' : 'Away…'}</small><button class="b" onclick={() => room.kick(i)}>Remove</button>{:else}<small class="waiting">Waiting…</small>{/if}
+          {#if s}<div class="drop-in"><Piece big {...s} /></div><b>{s.name}</b><small>{s.online ? 'Ready' : 'Away…'}</small><button class="b" onclick={() => room.kick(i)}>Remove</button>{:else}<small class="waiting">Waiting…</small>{/if}
         </div>{/each}
       <label>Map <select bind:value={map}>{#each Object.entries(MAPS) as [id,name]}<option value={id}>{name}</option>{/each}</select></label>
       <label><input type="checkbox" bind:checked={destiny}> Final Destiny in play</label>

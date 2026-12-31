@@ -3,7 +3,7 @@
   let { e, ready, preview, skip = $bindable() }: { e: ReturnType<typeof createEngine>, ready: boolean, preview: (what: string) => void, skip: boolean } = $props()
   let open = $state(false)
   const KEYS = Object.keys(CARDS) as (keyof typeof CARDS)[]
-  const SCENES = ['neuro','doom','mason','phantom','meteor','blackhole','midas','rewind','titan','splitter','wheel','die','replay','tension 0','tension 1','tension 2','tension 3']
+  const SCENES = ['neuro','doom','mason','phantom','meteor','blackhole','midas','rewind','titan','splitter','wheel','die','replay']
 </script>
 <div class="dev">
   <button class="b" onclick={() => open = !open}> Dev {open ? '▾' : '▸'}</button>

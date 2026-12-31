@@ -29,8 +29,8 @@
 {#snippet scene(m: Moment, mode: string)}
   <div class="mini {mode} {m.kind}" style:--x={col(m.to,m)} style:--y={row(m.to,m)} style:--dx={col(m.from,m)-col(m.to,m) || -3} style:--dy={row(m.from,m)-row(m.to,m) || -3}>
     {#each m.tiles as t}<i class={['t', t.k, {hole:t.v>1 && t.k=='', crack:t.v==1}]}>{t.k=='pt' ? t.x : ''}</i>{/each}
-    {#if m.victim!=null}<span class="actor prey"><Piece big model={cast_list[m.victim].model} color={cast_list[m.victim].color} /></span>{/if}
-    <span class="actor hero-pawn"><Piece big model={cast_list[m.who].model} color={cast_list[m.who].color} /></span>
+    {#if m.victim!=null}<span class="actor prey"><Piece big {...cast_list[m.victim]} /></span>{/if}
+    <span class="actor hero-pawn"><Piece big {...cast_list[m.who]} /></span>
     <b class="ring"></b>
   </div>
 {/snippet}

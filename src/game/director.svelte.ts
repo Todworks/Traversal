@@ -1,16 +1,16 @@
 /** Turns rule events into sight and sound. It never changes the game. */
 import type { State, Fx, Special } from '../core/engine.ts'
-import { burst, confetti, play, cast, thud, chaos, heartbeat, vol } from './fx.ts'
-import { TRAILS } from './cosmetics.ts'
+import { burst, confetti, play, cast, thud, vol } from './fx.ts'
+import { TRAILS, LANDINGS } from './cosmetics.ts'
 import { prefs } from './prefs.svelte.ts'
 
 const SONG: Record<Fx,number[]> = {step:[300],card:[520,780],roll:[180,220,260,330,440],points:[660,880,1100,1320],stomp:[160,110,70],launch:[330,495,660,990],swap:[440,660,440,880],blocked:[180,120],home:[500,375,250],wheel:[523,587,659,698,784,880,988,1047],crate:[392,523,659,1047],sudden:[110,104,98,92],combo:[784,988,1175,1568],trap:[200,150,100,60],revenge:[220,330,440,880],super:[55,110,220,440,880,1760],haunt:[400,300,420],revive:[262,392,523,784]}
 
-export function createDirector(g: State, stage: () => { seats: { trail: string }[] }) {
+export function createDirector(g: State, stage: () => { seats: { trail: string, landing?: string }[] }) {
   const s = $state({ calls: [] as {id:number,t:Fx,text:string}[], die: 0, shake: false, alarm: false, slow: false, dealing: false,
-    wheel: null as {name:string,n:number}|null, cine: null as string|null, shown: {} as Record<number,number>, forced: null as number|null })
+    wheel: null as {name:string,n:number}|null, cine: null as string|null, shown: {} as Record<number,number> })
   const busy: Record<number,number> = {}
-  let id = 0, last = 0, cineTimer = 0, before = 0
+  let id = 0, last = 0, cineTimer = 0
   const flash = (key: 'shake'|'alarm'|'slow'|'dealing', ms: number) => { s[key] = true; setTimeout(() => s[key] = false, ms) }
   const sing = (notes: number[], type?: OscillatorType, gap?: number) => { if (!prefs.mute) play(notes,type,gap) }
   function tile(i: number) {
@@ -32,7 +32,8 @@ export function createDirector(g: State, stage: () => { seats: { trail: string }
     busy[p] = at+450
     setTimeout(() => {
       s.shown[p] = to
-      const trail = TRAILS[stage().seats[p].trail]; if (trail?.length) burst(...tile(to),trail,14,{power:.5})
+      const look = stage().seats[p], trail = TRAILS[look.trail]; if (trail?.length) burst(...tile(to),trail,14,{power:.5})
+      const landing = LANDINGS[look.landing ?? 'dust']; if (landing?.length) setTimeout(() => burst(...tile(to),landing,18,{power:.8}), 420)
       if (g.P[p].titan) setTimeout(() => { if (!prefs.mute) thud(); flash('shake',450) }, 650)
       sing([240,360],'sine',.05)
       if (busy[p]==at+450) setTimeout(() => { if (busy[p]==at+450) delete s.shown[p] }, 450)
@@ -58,18 +59,9 @@ export function createDirector(g: State, stage: () => { seats: { trail: string }
     }, s.die?900:0)
     if (text) call(t,text)
   }
-  const heat = () => s.forced ?? (g.phase=='setup' || g.phase=='over' ? 0 : g.doom!=null || g.ring>=3 ? 3 : g.ring>0 || g.round>=9 ? 2 : g.round>=5 ? 1 : 0)
-  /** Call from a component so sound levels and tension follow the match. */
+  /** Call from a component so sound levels follow the settings. */
   function watch() {
-    $effect(() => { vol.sfx = prefs.mute ? 0 : prefs.sfx; vol.music = prefs.mute ? 0 : prefs.music; vol.heat = Math.min(3,Math.max(heat(),(g.P[g.cur]?.streak ?? 0)*.5)) })
-    $effect(() => {
-      const h = heat(); chaos.level = h; document.body.dataset.heat = String(h)
-      if (h>before && g.phase!='setup') queueMicrotask(() => call('sudden',['','The tension rises','DANGER','TOTAL MAYHEM'][h]))
-      before = h
-      if (h<2) return
-      const beat = setInterval(() => { if (!prefs.mute) heartbeat(); if (h==3) burst(Math.random()*innerWidth,innerHeight,['#ff5a1f','#ffd35c'],3,{power:1.3}) }, h==3 ? 850 : 1400)
-      return () => clearInterval(beat)
-    })
+    $effect(() => { vol.sfx = prefs.mute ? 0 : prefs.sfx; vol.music = prefs.mute ? 0 : prefs.music })
   }
-  return { s, emit, call, show, spin, roll, flash, heat, watch }
+  return { s, emit, call, show, spin, roll, flash, watch }
 }

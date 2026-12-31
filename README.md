@@ -28,3 +28,6 @@ Dependencies point downward only: modes → ui → game → core.
 A rule change goes in `core`. A new card also needs an icon or artwork in `ui`, and every mode then gets it.
 
 The table saves its match in the browser, so a refresh resumes it and phones reconnect on their own.
+
+## Developer tools
+Locked in production. To enable them: run `npm run dev-key -- "a long passphrase"`, put the result in the Vercel environment variable `VITE_DEV_KEY_HASH`, and redeploy. On the home screen, tap the version badge five times and enter the passphrase. `npm run dev` needs no hash.

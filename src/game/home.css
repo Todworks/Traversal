@@ -7,16 +7,10 @@ button.door:hover{translate:0 -4px;box-shadow:0 10px 0 #5a3418,0 20px 30px #0008
 .door.continue{width:min(100%,560px);background:linear-gradient(#ffe58a,#f0bd3c)}
 .door input{width:7em;text-transform:uppercase;letter-spacing:.2em;text-align:center}
 .foot{display:flex;flex-wrap:wrap;justify-content:center}
-.drift{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.drift i{position:absolute;top:-60px;width:40px;height:40px;border-radius:7px;background:#f1dfb4;opacity:.13;box-shadow:0 5px 0 #7a5a32;animation:tumble-down linear infinite}
-.drift .g{background:#f0bd3c}.drift .r{background:#d9775f}.drift .p{background:#8fc0a9}@keyframes tumble-down{to{translate:30px 115vh;rotate:340deg}}
 .away{position:fixed;right:8px;top:110px;z-index:12;max-width:260px;text-align:center}.away img{display:block;margin:6px auto 0}
 .drop-in{animation:dropin .7s cubic-bezier(.3,1.8,.5,1)}@keyframes dropin{from{translate:0 -120px;rotate:-30deg;opacity:0}}
 .waiting{animation:breathe2 1.6s infinite alternate}@keyframes breathe2{to{opacity:.3}}
 .mp .qr{display:flex;flex-direction:column;align-items:center}
-.splash{position:fixed;inset:35% 0 auto;z-index:13;text-align:center;pointer-events:none}.splash b{display:inline-block;padding:10px 28px;font:400 2.6rem 'Alfa Slab One',serif;color:#2a1b12;background:#ffd35c;border:4px solid #2a1b12;border-radius:14px;box-shadow:0 8px 0 #0008;rotate:-4deg}
-.splash.out{inset:0;display:grid;place-items:center;background:#7a0010cc;animation:quiver2 .12s 6 alternate}.splash.out b{background:#2a1b12;color:#ff7a62}@keyframes quiver2{from{translate:-12px}to{translate:12px}}
-.mapwrap{width:100%;overflow:auto}.mapwrap .mp-board{margin:0 auto;min-width:0}.mapwrap.big{max-height:60dvh}.mapwrap.big .mp-board{width:190%;max-width:none}
-.taunts{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.taunts .ic{font-size:.8rem}.taunts .ic:disabled{opacity:.4}.rank{font-size:1.3rem;margin:2px}
 @media(prefers-reduced-motion:reduce){.drift{display:none}.drop-in,.splash.out,.waiting{animation:none}}
 .menu-home header{display:flex;flex-direction:column;align-items:center;justify-content:center;width:auto;gap:4px}
 .away{top:auto;bottom:80px;max-width:230px}

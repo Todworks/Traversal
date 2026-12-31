@@ -73,7 +73,6 @@ export function createPlay({ saved, table }: Options = {}) {
   function preview(what: string) {
     if (what=='wheel') d.spin('Dev', Math.random()*4|0)
     else if (what=='die') d.roll(1+(Math.random()*6|0))
-    else if (what.startsWith('tension')) d.s.forced = +what.slice(-1) || null
     else if (what=='replay') demo()
     else d.show(what)
   }

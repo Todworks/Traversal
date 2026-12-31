@@ -40,7 +40,7 @@
     {#each g.P.filter(q => q.alive) as q (q.id)}
       {@const spot = s.shown[q.id] ?? q.pos}
       <div class={['slot', {now:q.id==g.cur, titan:q.titan, midas:q.midas}]} style:left={xy(spot).x} style:top={xy(spot).y} in:fly={{y:-300,delay:q.id*200,duration:600}} out:fly={{y:-200,x:120,duration:700}}>
-        {#key spot}<span class="pawn"><Piece model={seats[q.id].model} color={seats[q.id].color} /><b>{tag(q)}</b></span>{/key}
+        {#key spot}<span class="pawn"><Piece {...seats[q.id]} /><b>{tag(q)}</b></span>{/key}
         <em class={['badge', {ice:q.frozen, hot:q.streak, marked:p.ui.mark==q.id}]}>{q.hand.length}</em>
       </div>
     {/each}

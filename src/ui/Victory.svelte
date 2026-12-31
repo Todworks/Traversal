@@ -1,18 +1,24 @@
 <script lang="ts">
   import { scale } from 'svelte/transition'
   import { held } from '../core/engine.ts'
-  import { confetti, play } from '../game/fx.ts'
+  import { confetti, play, burst } from '../game/fx.ts'
   import { prefs } from '../game/prefs.svelte.ts'
   import type { Play } from '../game/play.svelte.ts'
   let { p }: { p: Play } = $props()
   const g = $derived(p.g), seats = $derived(p.seats())
   const ranked = $derived([...g.P].sort((a,b) => b.total-a.total))
   let count = $state(0)
+  /** The winner's chosen celebration. */
+  function party() {
+    const kind = prefs.look.party
+    if (kind=='confetti') return confetti()
+    const colors = kind=='gold' ? ['#ffd35c','#f0a81c','#fff1b0'] : kind=='petals' ? ['#ff9ec4','#ffd3e4','#e2604a'] : ['#6db6ff','#ffd35c','#ff6b8a','#8fe0a0']
+    for (let i=0;i<8;i++) setTimeout(() => burst(Math.random()*innerWidth, innerHeight*(kind=='fireworks' ? .15+Math.random()*.4 : .05), colors, kind=='fireworks' ? 70 : 30, { coin:kind=='gold', power:kind=='fireworks' ? 1.6 : .7 }), i*280)
+  }
   $effect(() => {
     const sing = (n: number[], t?: OscillatorType, gap?: number) => { if (!prefs.mute) play(n,t,gap) }
-    const tick = setInterval(() => { count = Math.min(1,count+.02); if (count<1) sing([500+count*600],'sine'); else { clearInterval(tick); confetti(); sing([523,659,784,1047,784,1047],'square',.14) } }, 60)
-    const party = setInterval(confetti, 3500)
-    return () => { clearInterval(tick); clearInterval(party) }
+    const tick = setInterval(() => { count = Math.min(1,count+.02); if (count<1) sing([500+count*600],'sine'); else { clearInterval(tick); party(); sing([523,659,784,1047,784,1047],'square',.14) } }, 60)
+    return () => { clearInterval(tick) }
   })
   const names = () => g.P.map(q => q.name)
 </script>

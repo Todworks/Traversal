@@ -4,6 +4,7 @@
   import Setup from '../ui/Setup.svelte'
   import { newState } from '../core/engine.ts'
   import { createPlay } from '../game/play.svelte.ts'
+  import { dev } from '../game/devmode.svelte.ts'
   import { prefs } from '../game/prefs.svelte.ts'
   import { read, write, KEY } from '../game/store.ts'
   import { untrack } from 'svelte'
@@ -12,7 +13,7 @@
   let skip = $state(true)
   // Save settled states only, so a reload can never re-roll a choice.
   $effect(() => { const json = JSON.stringify(p.g); if (!p.g.prompt || p.g.prompt.ghost) write(KEY, { ...JSON.parse(json), prompt:null }) })
-  $effect(() => { if (prefs.dev && skip && p.g.phase=='pass') { const me = p.g.P[p.g.cur]; if (me) me.seen = true; untrack(() => { p.ui.sel = null; p.e.reveal() }) } })
+  $effect(() => { if (dev.unlocked && skip && p.g.phase=='pass') { const me = p.g.P[p.g.cur]; if (me) me.seen = true; untrack(() => { p.ui.sel = null; p.e.reveal() }) } })
   // Keyboard: number picks a card, Enter plays it, Escape backs out.
   function keys(e: KeyboardEvent) {
     if ((e.target as HTMLElement).matches('input,select')) return

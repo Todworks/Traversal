@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev-key": "node scripts/dev-key.mjs",
     "build": "vite build",
     "check": "svelte-check",
     "test": "node --experimental-strip-types sim.ts && node --experimental-strip-types sim-mp.ts"

@@ -2,9 +2,9 @@
 import Peer, { type DataConnection, type PeerOptions } from 'peerjs'
 import type { Fx } from '../core/engine.ts'
 import type { Intent, View } from '../core/match.ts'
-import { COLORS, MODELS, TRAILS, type Model } from '../game/cosmetics.ts'
+import { COLORS, MODELS, TRAILS, HATS, FACES, PATTERNS, LANDINGS, type SeatLook } from '../game/cosmetics.ts'
 
-export type Profile = { name: string, model: Model, color: string, trail: string }
+export type Profile = SeatLook & { name: string }
 /** `since` is when the phone went quiet (0 while connected). `open` lets a new phone take the seat. */
 export type Seat = Profile & { token: string, online: boolean, since: number, open?: boolean }
 export type PublicSeat = Omit<Seat,'token'>
@@ -24,7 +24,8 @@ export const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)
 function clean(p: Profile): Profile|null {
   const name = String(p?.name ?? '').replace(/[<>&]/g,'').trim().slice(0,12)
   if (!name || !Object.hasOwn(MODELS,p.model) || !COLORS.includes(p.color) || !Object.hasOwn(TRAILS,p.trail)) return null
-  return { name, model: p.model, color: p.color, trail: p.trail }
+  const pick = (table: object, v: string, d: string) => Object.hasOwn(table,v) ? v : d
+  return { name, model: p.model, color: p.color, trail: p.trail, hat: pick(HATS,p.hat,'none'), face: pick(FACES,p.face,'none'), pattern: pick(PATTERNS,p.pattern,'solid'), landing: pick(LANDINGS,p.landing,'dust') }
 }
 
 type Table = {

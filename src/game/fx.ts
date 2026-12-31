@@ -7,16 +7,14 @@ export function attach(c: HTMLCanvasElement) {
   size(); addEventListener('resize',size); ctx = c.getContext('2d')!
   return { destroy: () => removeEventListener('resize',size) }
 }
-/** 0 calm, 1 uneasy, 2 danger, 3 mayhem. */
-export const chaos = { level: 0 }
 export function burst(x: number, y: number, colors: string[], n = 40, opts: { coin?: boolean, to?: [number,number], power?: number } = {}) {
   if (calm()) return
-  n = Math.round(n*(1+chaos.level*.6)); opts = { ...opts, power: (opts.power ?? 1)*(1+chaos.level*.2) }
+  n = Math.ceil(n*.3)
   for (let i=0;i<n;i++) { const a = Math.random()*6.3, v = (2+Math.random()*7)*(opts.power ?? 1)
     bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,life:60+Math.random()*50,size:4+Math.random()*7,color:colors[i%colors.length],spin:Math.random()*6,coin:!!opts.coin,to:opts.to}) }
   if (!running) { running = true; requestAnimationFrame(tick) }
 }
-export function confetti() { for (let i=0;i<7;i++) setTimeout(() => burst(Math.random()*innerWidth, innerHeight*.35, ['#ffd35c','#e2604a','#6fd0c0','#b98cf0','#fff'], 60, {power:1.4}), i*350) }
+export function confetti() { for (let i=0;i<3;i++) setTimeout(() => burst(Math.random()*innerWidth, innerHeight*.35, ['#ffd35c','#e2604a','#6fd0c0','#b98cf0','#fff'], 60, {power:1.4}), i*350) }
 function tick() {
   ctx.clearRect(0,0,innerWidth,innerHeight)
   bits = bits.filter(b => --b.life>0)
@@ -83,4 +81,3 @@ const SCORES: Record<string, () => void> = {
 }
 export function cast(id: string) { try { audio ??= new AudioContext(); SCORES[id]?.() } catch {} }
 export function thud() { try { audio ??= new AudioContext(); noise(.35,160,0,.8); voice(80,30,.35) } catch {} }
-export function heartbeat() { if (!audio) return; try { voice(72,42,.16); voice(62,38,.16,'sine',.2) } catch {} }
